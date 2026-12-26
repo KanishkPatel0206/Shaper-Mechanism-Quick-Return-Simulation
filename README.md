@@ -90,67 +90,53 @@ Make sure you have the following installed:
 1. Clone or download this repository
 2. Open MATLAB and navigate to the project folder
 3. Open the model:
-      >> open('Mechanisms_PROJECT.slx')
+      >> open('Mechanisms_PROJECT_part1.slx')   % or part2
 4. Run the simulation:
-      >> sim('Mechanisms_PROJECT')
+      >> sim('Mechanisms_PROJECT_part1')
    Or press Ctrl+T / click the green Run button in Simulink
 5. Double-click any Scope block to view the output graphs
 ```
 
 ### Scope Outputs
 
-| Scope | Signal | Joint / Link |
+Each graph shows position, velocity and acceleration:
+
+| Graph in part 1 | Graph in part 2 | What it shows |
 |---|---|---|
-| Scope | Position | Output slider displacement |
-| Scope1 | Velocity | Slider / rocker velocity |
-| Scope2 | Acceleration | Link acceleration |
-| Scope3 | Additional signal | *(see model)* |
+| Scope2 | Scope | Output link |
+| Scope4 | Scope1 | First crank joint |
+| Scope5 | Scope3 | Second crank joint |
+| Slider Graphs1 | Slider Graphs | Slider |
 
 ---
 
 ## Results & Analysis
 
-All kinematic outputs were recorded over a 10-second simulation run covering multiple complete crank cycles.
+These results come from `Mechanisms_PROJECT_part1.slx` (a 5-second run). The first 0.3 s, where the model settles, is left out.
 
-### Position
-> 📷 *Graph coming soon*  
-> `results/position.png`
+![Position, velocity and acceleration of the output link](results/output_link.png)
 
-The position plot shows the **reciprocating displacement** of the output link. The forward stroke covers a larger time window than the return stroke, clearly demonstrating the quick-return behavior.
-
----
-
-### Velocity
-> 📷 *Graph coming soon*  
-> `results/velocity.png`
-
-The velocity graph reveals the **asymmetry between strokes** — the return stroke reaches a noticeably higher peak velocity than the cutting stroke, confirming the quick-return ratio is functioning as expected.
-
----
-
-### Acceleration
-> 📷 *Graph coming soon*  
-> `results/acceleration.png`
-
-Acceleration peaks occur at the **stroke reversals** (dead positions of the mechanism). These correspond to the highest inertial loads on the links — important for future force and stress analysis.
-
----
-
-### Key Mechanism Metrics
+- **Position:** the forward stroke takes longer than the return stroke, which is the quick-return behaviour.
+- **Velocity:** the return stroke is more than twice as fast as the forward stroke.
+- **Acceleration:** the largest values come during the fast return stroke, just before and after its top speed.
 
 | Metric | Value |
 |---|---|
-| Quick Return Ratio (α/β) | *(to be filled after measurement)* |
-| Stroke Length | *(to be filled)* |
-| Max Velocity — Cutting Stroke | *(to be filled)* |
-| Max Velocity — Return Stroke | *(to be filled)* |
+| Forward stroke time | 1.13 s |
+| Return stroke time | 0.66 s |
+| Quick return ratio | **1.70** |
+| Stroke length | 0.16 m |
+| Top speed, forward stroke | 0.21 m/s |
+| Top speed, return stroke | 0.48 m/s |
+
+`Mechanisms_PROJECT_part2.slx` runs faster and gives the same ratio (1.69) and stroke length.
 
 ---
 
 ## Planned Work
 
-- [ ] Add screenshots of all simulation graphs to `results/`
-- [ ] Measure and record quick-return ratio from simulation data
+- [x] Add simulation graphs to `results/`
+- [x] Measure and record quick-return ratio from simulation data
 - [ ] Force analysis in Simscape — joint reaction forces and crank torque
 - [ ] Hardware prototype build
 - [ ] Physical testing — compare measured kinematics against simulation
@@ -161,13 +147,12 @@ Acceleration peaks occur at the **stroke reversals** (dead positions of the mech
 ## Repository Structure
 
 ```
-├── Mechanisms_PROJECT.slx      # Main Simscape Multibody model
+├── Mechanisms_PROJECT_part1.slx   # Simscape Multibody model
+├── Mechanisms_PROJECT_part2.slx   # Second model
 ├── README.md                   # This file
 ├── .gitignore                  # Excludes MATLAB cache/build files
-└── results/                    # Simulation output graphs (add here)
-    ├── position.png
-    ├── velocity.png
-    └── acceleration.png
+└── results/                    # Simulation graphs
+    └── output_link.png
 ```
 
 ---
